@@ -35,7 +35,7 @@ final_repo_url=${LINXIRA_FINAL_REPO_URL:-https://linxira-os.github.io/linxira-pa
 mirror_url=${LINXIRA_MIRROR:-https://mirrors.ustc.edu.cn/archlinux}
 version=${1:-$(date +%Y.%m.%d)}
 outdir=${OUTDIR:-out}
-work=".build-wsl"
+work="$(pwd)/.build-wsl"
 
 usage() {
   printf 'Usage: %s [version]   (env: LINXIRA_REPO_URL LINXIRA_MIRROR OUTDIR)\n' "${0##*/}" >&2
