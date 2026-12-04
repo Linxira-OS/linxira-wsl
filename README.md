@@ -39,20 +39,28 @@ Default user is `root`, systemd is enabled (see `wsl.conf`).
 | Desktop | catalog choice (plasma/cosmic/server/minimal) | no session; GUI tools via WSLg (Win11) |
 | Software stacks | installer / component-manager | `linxira-config stack` or component-manager (same chain) |
 | Workspace guard | 30-min timer | off by default (WSL VMs stop when idle); opt-in |
+| Zeta | desktop editions only (Plasma/COSMIC) | excluded |
+| Bio SDK | never default | excluded |
 
-### Zeta (optional, npm only)
+### Zeta and Bio SDK (excluded from WSL)
 
-The image deliberately does **not** ship Zeta. For terminal work the upstream
-npm distribution is the right fit (and the only one that fits a headless WSL):
+The image deliberately ships **neither Zeta nor Bio SDK**. This is a product
+boundary, not a missing feature:
+
+- **Zeta** is bundled only with the desktop ISO (Plasma/COSMIC), through the
+  `linxira-zeta` suite (`linxira-zeta` + `linxira-zeta-c-bin` +
+  `linxira-zeta-ide`). The c-bin alone is on the order of 300 MiB installed
+  (~194 MiB compressed), and the IDE adds about 19 MiB compressed. WSL stays
+  terminal-first and does not carry that desktop payload.
+- **Bio SDK** is never part of any default image. Install it from Bioconda,
+  PyPI, or the upstream GitHub releases when you need it.
+
+For terminal work the upstream npm distribution is the right fit for WSL:
 
 ```bash
 sudo pacman -S nodejs npm          # image ships no Node runtime
 npm i -g @linxiraos/zeta           # zetacode — coding agent CLI
-npm i -g @linxiraos/main           # zetawork — workbench (optional)
 ```
-
-The full binary package (`linxira-zeta`, ~209 MiB) is the desktop path, not the
-WSL one: it pulls X11/Wayland/Vulkan and is meant for an installed system.
 
 ## Build
 
@@ -130,19 +138,26 @@ wsl --unregister linxira
 | 桌面 | catalog 选择（plasma/cosmic/server/最小） | 无会话；GUI 工具走 WSLg（Win11） |
 | 软件栈 | 装机时选择 / component-manager | `linxira-component-manager`（同一条链） |
 | 工作区守护 | 定时器每 30 分钟 | 不默认启用（WSL VM 闲置即关停，定时器只在运行期触发）；可手动 `linxira-config workspace-guard enable` |
+| Zeta | 仅桌面版（Plasma/COSMIC）预装 | 明确排除 |
+| Bio SDK | 任何默认镜像都不预装 | 明确排除 |
 
-## Zeta（可选，仅推荐 npm 版）
+## Zeta 与 Bio SDK（均不随 WSL 提供）
 
-镜像**有意不装** Zeta。终端场景用上游 npm 分发最合适，也是无图形环境里唯一合理的装法：
+镜像**有意不装** Zeta 和 Bio SDK，这是产品边界，不是缺失功能：
+
+- **Zeta** 只随桌面 ISO（Plasma/COSMIC）通过 `linxira-zeta` 全家桶预装：
+  `linxira-zeta` + `linxira-zeta-c-bin` + `linxira-zeta-ide`。仅 c-bin 的安装体积
+  就在 300 MiB 量级（压缩包约 194 MiB），IDE 再增加约 19 MiB 压缩体积；WSL
+  保持终端优先，不背这套桌面载荷。
+- **Bio SDK** 不进入任何默认镜像；需要时按上游 Bioconda、PyPI 或 GitHub Release
+  说明安装。
+
+WSL 里需要终端版 Zeta 时，用上游 npm 分发：
 
 ```bash
 sudo pacman -S nodejs npm          # 镜像不自带 Node
 npm i -g @linxiraos/zeta           # zetacode —— 编码 agent 命令行
-npm i -g @linxiraos/main           # zetawork —— 工作台（可选）
 ```
-
-完整二进制包（`linxira-zeta`，约 209 MiB）是**桌面系统**的路线，不是 WSL 的：
-它依赖 X11/Wayland/Vulkan，面向已安装的桌面环境。
 
 ## 构建
 
