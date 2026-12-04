@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: bash -n build-wsl-rootfs.sh verify-wsl-rootfs.sh
+      - name: Product exclusion guard
+        run: |
+          if grep -Eq '^linxira-(bio-sdk|zeta)(-|$)' wsl-packages.x86_64; then
+            echo "WSL manifest contains a forbidden Bio SDK or Zeta package" >&2
+            grep -E '^linxira-(bio-sdk|zeta)(-|$)' wsl-packages.x86_64 >&2
+            exit 1
+          fi
+          grep -Eq 'linxira-(bio-sdk|zeta)' build-wsl-rootfs.sh
+          grep -Eq 'linxira-(bio-sdk|zeta)' verify-wsl-rootfs.sh
+
+  build-verify:
+    # A full pacstrap build needs privileged mount/chroot operations.  Keep it
+    # off pull requests; run it for main pushes and manual dispatches.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Linxira-OS/linxira-wsl
+          path: linxira-wsl
+      - uses: actions/checkout@v4
+        with:
+          repository: Linxira-OS/packages
+          path: packages
+      - uses: actions/checkout@v4
+        with:
+          repository: Linxira-OS/linxira-artwork
+          path: linxira-artwork
+      - name: Build and verify rootfs
+        env:
+          VERSION: ci-${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          docker run --rm --privileged \
+            -e VERSION="$VERSION" \
+            -e LINXIRA_MIRROR="https://geo.mirror.pkgbuild.com" \
+            -e LINXIRA_REPO_URL="https://linxira-os.github.io/linxira-packages" \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace/linxira-wsl \
+            archlinux:latest bash -lc '
+              set -euo pipefail
+              pacman -Syu --noconfirm --needed arch-install-scripts sudo python
+              ./build-wsl-rootfs.sh "$VERSION"
+              ./verify-wsl-rootfs.sh "out/linxira-wsl-${VERSION}-x86_64.tar.gz"
+            '
+      - name: Clean container-owned build files
+        if: always()
+        run: |
+          sudo rm -rf "$GITHUB_WORKSPACE/linxira-wsl/.build-wsl"
+          if [ -d "$GITHUB_WORKSPACE/linxira-wsl/out" ]; then
+            sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE/linxira-wsl/out"
+          fi
+      - name: Upload verified rootfs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linxira-wsl-${{ github.run_number }}
+          path: linxira-wsl/out/linxira-wsl-*.tar.gz*
+          retention-days: 7
+          if-no-files-found: error
