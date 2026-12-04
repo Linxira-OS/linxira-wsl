@@ -58,7 +58,7 @@ jobs:
             -w /workspace/linxira-wsl \
             archlinux:latest bash -lc '
               set -euo pipefail
-              pacman -Syu --noconfirm --needed arch-install-scripts sudo python
+              pacman -Syu --noconfirm --needed arch-install-scripts sudo python diffutils
               bash ./build-wsl-rootfs.sh "$VERSION"
               bash ./verify-wsl-rootfs.sh "out/linxira-wsl-${VERSION}-x86_64.tar.gz"
             '
