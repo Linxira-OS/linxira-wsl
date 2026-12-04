@@ -23,8 +23,8 @@ jobs:
             grep -E '^linxira-(bio-sdk|zeta)(-|$)' wsl-packages.x86_64 >&2
             exit 1
           fi
-          grep -Eq 'linxira-(bio-sdk|zeta)' build-wsl-rootfs.sh
-          grep -Eq 'linxira-(bio-sdk|zeta)' verify-wsl-rootfs.sh
+          grep -Fq 'linxira-(bio-sdk|zeta)' build-wsl-rootfs.sh
+          grep -Fq 'linxira-(bio-sdk|zeta)' verify-wsl-rootfs.sh
 
   build-verify:
     # A full pacstrap build needs privileged mount/chroot operations.  Keep it
@@ -59,8 +59,8 @@ jobs:
             archlinux:latest bash -lc '
               set -euo pipefail
               pacman -Syu --noconfirm --needed arch-install-scripts sudo python
-              ./build-wsl-rootfs.sh "$VERSION"
-              ./verify-wsl-rootfs.sh "out/linxira-wsl-${VERSION}-x86_64.tar.gz"
+              bash ./build-wsl-rootfs.sh "$VERSION"
+              bash ./verify-wsl-rootfs.sh "out/linxira-wsl-${VERSION}-x86_64.tar.gz"
             '
       - name: Clean container-owned build files
         if: always()
