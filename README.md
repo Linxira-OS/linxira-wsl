@@ -16,9 +16,9 @@ A pacstrap-produced rootfs (tar.gz) with no kernel/firmware/bootloader
 - `linxira-update`, `linxira-wiki`, `linxira-catalog`,
   `linxira-completion-agent`, `linxira-crash-watch`
 
-Full manifest: `wsl-packages.x86_64` — 16 explicit entries, ~318 packages after
-dependency resolution. The current 2026.12.04 release is 599,142,158 bytes
-compressed (~1.7 GB installed, measured from the imported rootfs).
+Full manifest: `wsl-packages.x86_64` — 16 explicit entries, 356 installed packages
+after dependency resolution. The current 2026.12.04 release archive is
+599,142,158 bytes compressed.
 
 ## Usage
 
