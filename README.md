@@ -77,6 +77,13 @@ other builds on the same machine — real incident).
 
 ## Releases
 
+Latest release: **2026.12.04** — [v2026.12.04](https://github.com/Linxira-OS/linxira-wsl/releases/tag/v2026.12.04)
+
+- File: `linxira-wsl-2026.12.04-x86_64.tar.gz`
+- Size: 599,142,158 bytes (~599 MB)
+- SHA-256: `fb8a25c491d9fcf6154407c149371c3c82be479a6d23120825ff9249c8d0e348`
+- Import: `wsl --import linxira C:\wsldata linxira-wsl-2026.12.04-x86_64.tar.gz --version 2`
+
 GitHub Releases carry `linxira-wsl-<YYYY.MM.DD>-x86_64.tar.gz` plus
 `.sha256`. Chinese documentation follows.
 ---
@@ -185,7 +192,7 @@ mkdir -p ~/linxira-build/packages/scripts
 cp /mnt/f/Linxira-OS/packages/scripts/generate-notices.py ~/linxira-build/packages/scripts/
 cd ~/linxira-build/linxira-wsl
 LINXIRA_REPO_URL=file://$HOME/linxira-build/linxira-packages OUTDIR=$HOME/linxira-build/out \
-  ./build-wsl-rootfs.sh 2026.10.25
+  ./build-wsl-rootfs.sh 2026.12.04
 ```
 
 脚本会探测当前文件系统（`findmnt`），命中 9p/drvfs 直接拒绝（退出码 65）；
@@ -204,6 +211,13 @@ LINXIRA_REPO_URL=file://$HOME/linxira-build/linxira-packages OUTDIR=$HOME/linxir
 任一失败退出非零，可直接接发布脚本。`LINXIRA_ARTWORK_DIR` 可指定艺术仓位置。
 
 ## 版本
+
+当前发布：**2026.12.04** — [v2026.12.04](https://github.com/Linxira-OS/linxira-wsl/releases/tag/v2026.12.04)
+
+- 文件：`linxira-wsl-2026.12.04-x86_64.tar.gz`
+- 大小：599,142,158 字节（约 599 MB）
+- SHA-256：`fb8a25c491d9fcf6154407c149371c3c82be479a6d23120825ff9249c8d0e348`
+- 导入：`wsl --import linxira C:\wsldata linxira-wsl-2026.12.04-x86_64.tar.gz --version 2`
 
 以 GitHub Release 为准，命名 `linxira-wsl-<YYYY.MM.DD>-x86_64.tar.gz`，
 同目录附 `.sha256`。
