@@ -17,8 +17,8 @@ A pacstrap-produced rootfs (tar.gz) with no kernel/firmware/bootloader
   `linxira-completion-agent`, `linxira-crash-watch`
 
 Full manifest: `wsl-packages.x86_64` — 16 explicit entries, ~318 packages after
-dependency resolution (~1.7 GB installed, ~0.5 GB compressed; that measurement
-predates adding `linxira-crash-watch`).
+dependency resolution. The current 2026.12.04 release is 599,142,158 bytes
+compressed (~1.7 GB installed, measured from the imported rootfs).
 
 ## Usage
 
